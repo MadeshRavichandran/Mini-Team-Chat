@@ -1,0 +1,143 @@
+/* globals.css - Slack-like UI */
+:root{
+  --bg:#0f1724;
+  --sidebar:#0b1220;
+  --panel:#0f1724;
+  --muted:#94a3b8;
+  --accent:#4f46e5;
+  --surface:#0b1220;
+  --card:#0b1220;
+  --bubble-me:#2b6cb0;
+  --bubble-other:#0f1724;
+  --text:#e6eef8;
+  --muted-2:#9aa6bf;
+  --border: rgba(255,255,255,0.06);
+  --radius:10px;
+  --gap:16px;
+  --sidebar-w:260px;
+  --right-w:300px;
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+*{box-sizing:border-box}
+html,body,#__next{height:100%}
+body{
+  margin:0;
+  background: linear-gradient(180deg,#071021 0%, #071526 100%);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  font-size:14px;
+}
+
+/* outer layout */
+.app {
+  display:grid;
+  grid-template-columns: var(--sidebar-w) 1fr var(--right-w);
+  gap:var(--gap);
+  height:100vh;
+  align-items:start;
+  padding:18px;
+}
+
+/* responsive */
+@media (max-width:1000px){
+  .app{ grid-template-columns: 1fr; grid-auto-rows: auto; padding:12px;}
+  .right { display:none; }
+}
+
+/* Sidebar */
+.sidebar {
+  background:linear-gradient(180deg,#071426,#081827);
+  border-radius:12px;
+  padding:12px;
+  border:1px solid var(--border);
+  height:calc(100vh - 36px);
+  overflow:auto;
+}
+.brand {
+  display:flex;align-items:center;gap:10px;padding:6px 6px 12px 6px;
+}
+.logo {
+  width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#06b6d4);
+  display:flex;align-items:center;justify-content:center;color:white;font-weight:700;
+}
+.brand h1{font-size:16px;margin:0;color:var(--text)}
+
+/* New channel input */
+.new-channel{
+  display:flex;gap:8px;margin:12px 0;
+}
+.new-channel input{
+  flex:1;padding:8px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--text);
+}
+.btn {
+  background:var(--accent);border:none;padding:8px 10px;border-radius:8px;color:#fff;cursor:pointer;font-weight:600;
+}
+
+/* Channels list */
+.list-title{color:var(--muted);font-size:12px;margin:12px 6px}
+.channel-list{list-style:none;padding:0;margin:0;}
+.channel-item{
+  display:flex;align-items:center;justify-content:space-between;padding:8px;border-radius:8px;color:var(--text);
+  cursor:pointer;margin-bottom:6px;
+}
+.channel-item:hover{background:rgba(255,255,255,0.02)}
+
+/* main */
+.main {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:12px;padding:0;border:1px solid rgba(255,255,255,0.04);height:calc(100vh - 36px);display:flex;flex-direction:column;
+}
+
+/* header */
+.header{
+  display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,0.02);
+}
+.header .title{font-weight:700;font-size:16px}
+.header .subtitle{color:var(--muted);font-size:13px}
+
+/* message area */
+.messages {
+  flex:1;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:12px;
+  background-image: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+}
+
+/* message bubble */
+.msg {
+  max-width:68%;
+  padding:10px 14px;border-radius:12px;color:var(--text);
+  box-shadow: 0 6px 14px rgba(2,6,23,0.4);
+}
+.msg.me{
+  background: linear-gradient(90deg, rgba(79,70,229,0.95), rgba(6,182,212,0.95));
+  margin-left:auto;border-bottom-right-radius:4px;
+}
+.msg.other{
+  background: rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03);
+  margin-right:auto;
+}
+.msg .meta{font-size:12px;color:var(--muted-2);margin-bottom:6px}
+
+/* composer */
+.composer {
+  display:flex;gap:8px;padding:12px;border-top:1px solid rgba(255,255,255,0.02);align-items:center;
+  background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+}
+.composer input{
+  flex:1;padding:12px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--text);
+}
+.icon-btn{background:transparent;border:1px solid rgba(255,255,255,0.03);padding:8px;border-radius:8px;color:var(--text);cursor:pointer}
+
+/* right bar */
+.right {
+  background: linear-gradient(180deg, #071426, #081827);
+  border-radius:12px;padding:12px;border:1px solid rgba(255,255,255,0.04);
+  height:calc(100vh - 36px);overflow:auto;
+}
+.right h4{margin:0;margin-bottom:8px;color:var(--muted)}
+.user-item{display:flex;gap:10px;align-items:center;padding:8px;border-radius:8px}
+.avatar{
+  width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:700;color:white;
+}
+.small{font-size:13px;color:var(--muted)}

@@ -1,0 +1,12 @@
+
+backend/node_modules/
+frontend/node_modules/
+
+.next/
+frontend/.next/
+dist/
+build/
+out/
+.env
+.env.local
+*.env
